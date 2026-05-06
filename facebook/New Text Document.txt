@@ -1,0 +1,94 @@
+DS & BDA Lab – Experiment No. 4
+Aim
+
+To perform the following operations using Python on the Facebook metrics dataset:
+
+Create data subsets
+Merge data
+Sort data
+Transpose data
+Shape and reshape data
+Objectives
+To understand basic data analysis operations using Python
+To learn how to manipulate datasets using Pandas and NumPy
+Theory
+
+Python is a high-level, general-purpose programming language known for its readability and simplicity. It supports multiple programming paradigms such as procedural, object-oriented, and functional programming.
+
+For data analysis, Python provides powerful libraries like:
+
+Pandas → for data manipulation
+NumPy → for numerical operations
+
+These libraries help in performing operations like filtering, sorting, merging, reshaping, and analyzing datasets efficiently.
+
+Software Requirements
+Python
+Jupyter Notebook
+Libraries: pandas, numpy
+Procedure / Steps
+Open Jupyter Notebook
+Upload the dataset (Facebook metrics CSV file)
+Create a new Python notebook
+Import required libraries
+Load dataset using pandas
+Perform required operations
+Program
+1. Import Libraries & Load Dataset
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv('FB.csv')
+print(df.head())
+2. Creating Data Subsets
+Using loc() (label-based)
+subset1 = df.loc[0:5, ['Page total likes', 'Type']]
+print(subset1)
+Using iloc() (index-based)
+subset2 = df.iloc[0:5, 0:3]
+print(subset2)
+Using column selection
+subset3 = df[['Page total likes', 'Post Month']]
+print(subset3)
+3. Merging Data
+Splitting dataset
+df1 = df[:50]
+df2 = df[50:]
+Concatenation
+merged_data = pd.concat([df1, df2])
+print(merged_data)
+Merge using common column
+merge_result = df1.merge(df2, how='inner', on='Page total likes')
+print(merge_result)
+4. Sorting Data
+sorted_df = df.sort_values(by='Page total likes', ascending=True)
+print(sorted_df)
+5. Transposing Data
+transpose_df = df.T
+print(transpose_df)
+6. Shape of Data
+print(df.shape)
+
+👉 Output gives: (rows, columns)
+
+7. Reshaping Data using NumPy
+1D to 2D
+arr = np.array([1,2,3,4,5,6,7,8,9,10,11,12])
+newarr = arr.reshape(4,3)
+print(newarr)
+3D reshape
+newarr2 = arr.reshape(2,3,2)
+print(newarr2)
+8. Pivot (Wide Format)
+df_pivot = df.pivot_table(values='like', index='Post Month', columns='Type')
+print(df_pivot)
+9. Melt (Long Format)
+df_melt = pd.melt(df, id_vars=['Post Month'], value_vars=['like', 'share'])
+print(df_melt)
+Result
+
+All the required operations such as subset creation, merging, sorting, transposing, and reshaping were successfully performed on the dataset using Python.
+
+Conclusion
+
+Python, along with Pandas and NumPy libraries, provides efficient and easy-to-use tools for data analysis. These operations help in understanding, organizing, and transforming data for better insights.
